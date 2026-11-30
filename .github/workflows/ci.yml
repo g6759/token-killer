@@ -11,9 +11,23 @@ on:
   workflow_dispatch:
 
 jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ruff
+        run: pip install ruff
+      - name: Check style
+        run: ruff check --select E,W,F --ignore E501 .
+
   test:
     name: Build and test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    needs: lint
     strategy:
       fail-fast: false
       matrix:
@@ -31,23 +45,12 @@ jobs:
           python -B -c "from zipfile import ZipFile; ZipFile('token-killer-source.zip').extractall('dist-check')"
           cd dist-check
           python -B -m pip install -r requirements.txt
-          python -B -m unittest 游戏MCP.test_client_setup -v
-          python -B -m unittest discover -s 四境驿站 -p test_auto_jobs.py -v
           python -B -m unittest discover -s research_games -v
-          python -B -m unittest discover -s 自动运行 -p test_quota.py -v
-          python -B -m unittest discover -s 自动运行 -p test_release.py -v
-          python -B -m unittest discover -s 自动运行 -p test_lab.py -v
-          python -B -m unittest discover -s 自动运行 -p test_benchmark.py -v
-          python -B -m unittest discover -s 自动运行 -p test_benchmark_proof.py -v
-          python -B -m unittest discover -s 自动运行 -p test_evidence.py -v
-          python -B -m unittest discover -s 自动运行 -p test_scoreboard.py -v
-          python -B -m unittest discover -s 自动运行 -p test_continuous_history.py -v
-          python -B -m unittest discover -s 自动运行 -p test_square_frontier.py -v
-          python -B -m unittest discover -s 四境驿站 -p test_subscription_worker.py -v
-          python -B -m unittest discover -s 微观生命海 -p test_subscription.py -v
-          python -B 自动运行/test_judge.py
-          python -B -m unittest discover -s 方格子容纳 -p test_game.py -v
-          python -B 四境驿站/test_solo_server.py
+          python -B -m unittest discover -s 四境驿站 -v
+          python -B -m unittest discover -s 方格子容纳 -v
+          python -B -m unittest discover -s 自动运行 -v
+          python -B -m unittest discover -s 游戏MCP -v
+          python -B -m unittest discover -s 微观生命海 -v
 
   artifact:
     name: Downloadable source ZIP
@@ -61,8 +64,27 @@ jobs:
           python-version: '3.11'
       - name: Build source ZIP
         run: python -B release.py --source-only --out token-killer-source.zip
-      - uses: actions/upload-artifact@v4
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
           name: token-killer-source
           path: token-killer-source.zip
           if-no-files-found: error
+
+  release:
+    name: Publish Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: artifact
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: token-killer-source
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: token-killer-source.zip
+          generate_release_notes: true

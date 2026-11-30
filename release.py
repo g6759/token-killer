@@ -13,7 +13,7 @@ RESEARCH = ("__init__.py", "discrete.py", "lorenz.py")
 
 SOURCE = {
     "": ("lab.py", "scoreboard.py", "benchmark_proof.py", "release.py", "README.md", "CLIENTS.md", ".gitignore", "requirements.txt",
-         "mcp.config.example.toml", "启动解题实验室.cmd", "启动方格子容纳.cmd", "启动四镜驿站.cmd"),
+         "mcp.config.example.toml", "启动解题实验室.cmd", "启动方格子容纳.cmd", "启动四境驿站.cmd"),
     "实验室": LAB_UI,
     "research_games": RESEARCH,
     "四境驿站": ("LICENSE", "ai_turn.py", "auto_jobs.py", "auto_search.py", "autorun.js", "baseline.py",
@@ -42,7 +42,7 @@ SOURCE_ONLY = {
     "": ("lab.py", "scoreboard.py", "benchmark_proof.py", "release.py",
          "README.md", "README.en.md", "CONTRIBUTING.md", "CLIENTS.md", ".gitignore", "requirements.txt",
          "mcp.config.example.toml", "start.sh", "启动解题实验室.cmd",
-         "启动方格子容纳.cmd", "启动四镜驿站.cmd"),
+         "启动方格子容纳.cmd", "启动四境驿站.cmd"),
     "实验室": LAB_UI,
     "research_games": (*RESEARCH, "test_discrete.py", "test_lorenz.py"),
     "四境驿站": ("LICENSE", "ai_turn.py", "auto_jobs.py", "auto_search.py", "autorun.js",
