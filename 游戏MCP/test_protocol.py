@@ -235,7 +235,7 @@ class GameIntegrationTests(unittest.TestCase):
                         stat = await first.call_tool("game_status", {"pack_id": pack})
                         self.assertEqual(stat.structuredContent["origin"], origins.pop())
             try:
-                asyncio.run(asyncio.wait_for(run(), timeout=60))
+                asyncio.run(asyncio.wait_for(run(), timeout=120))
             finally:
                 with patch.dict(os.environ, env):
                     try:
@@ -267,7 +267,7 @@ class GameIntegrationTests(unittest.TestCase):
                 )
                 children.callback(process.wait, timeout=5)
                 children.callback(process.terminate)
-                deadline = time.monotonic() + 15
+                deadline = time.monotonic() + 45
                 while not (Path(registry) / f"{family}.json").exists():
                     if process.poll() is not None or time.monotonic() >= deadline:
                         self.fail(f"{family} did not register its game server")

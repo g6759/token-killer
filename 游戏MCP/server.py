@@ -202,7 +202,7 @@ def start_service(pack_id: Pack) -> Endpoint:
                                      env=child_env,
                                      creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                                      start_new_session=os.name != "nt")
-        deadline = time.monotonic() + 16
+        deadline = time.monotonic() + 45
         try:
             while child.poll() is None and time.monotonic() < deadline:
                 try:
