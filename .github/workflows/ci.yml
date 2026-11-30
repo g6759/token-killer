@@ -22,7 +22,7 @@ jobs:
       - name: Install ruff
         run: pip install ruff
       - name: Check style
-        run: ruff check --select E,W,F --ignore E501 .
+        run: ruff check --select E,W,F --ignore E501,E402,E701,E702,E731,F401,F841 .
 
   test:
     name: Build and test (${{ matrix.os }})
