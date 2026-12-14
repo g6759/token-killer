@@ -1,4 +1,6 @@
-# token-killer
+# token-exterminator
+
+> **Turn idle LLM quota into verifiable math and research game benchmarks.**
 
 Choose square packing, Four Realms Relay, Cap Set, Golomb rulers or the Hyperdimensional Recursive Simulator in the run console. A session defaults to one lane and ten minutes. Select a duration, start or stop, and track effective tokens per minute, the session total and time remaining. Select 40 lanes explicitly to try a high-concurrency workload.
 
@@ -24,7 +26,7 @@ Choose **Square packing** to pack unit squares into a smaller square, or **Four 
 
 ## Add model play or MCP
 
-Create a virtual environment (`py -3 -m venv .venv` on Windows or `python3 -m venv .venv` on Unix). Use that environment’s Python to run `-m pip install -r requirements.txt`. The launchers prefer that interpreter. For MCP, set the absolute interpreter and server paths in [the example configuration](mcp.config.example.toml); then call `game_status` from your client.
+Create a virtual environment (`py -3 -m venv .venv` on Windows or `python3 -m venv .venv` on Unix). Use that environment’s Python to run `-m pip install -r requirements.txt` (or `-m pip install -e ".[all]"` via `pyproject.toml`; use `.[mcp]` for MCP-only). The launchers prefer that interpreter. For MCP, set the absolute interpreter and server paths in [the example configuration](mcp.config.example.toml); then call `game_status` from your client.
 
 For a real model run, open the ChatGPT subscription settings in the lab, connect your supported plan, configure the application cap in the official settings and confirm it locally. Windows protects credentials with DPAPI. On macOS the game uses Keychain, and on Linux it requires a running Secret Service in your desktop session. Offline play works without connecting an account. Review your allowance before a sustained run. Model usage and the shared weekly quota are recorded separately.
 
@@ -53,7 +55,7 @@ Each directory represents one complete 600-second window. Keep the directories a
 
 Contributors with repository access may share methods, negative results and redacted receipt summaries. Do not attach private user archives or runs, personal/account/task IDs, quota readings, absolute paths, raw private prompts/replies or authorization details. Keep private originals and respect source-material permissions; share only materials you are allowed to share, such as a summary or a reproducible minimal example.
 
-[For contributors with repository access: submit a method, negative result or measured summary](https://github.com/g6759/token-killer/issues/new?template=throughput-method.yml)
+[Submit a method, negative result or measured summary](https://github.com/g6759/token-exterminator/issues/new?template=throughput-method.yml)
 
 ## Research games
 

@@ -14,7 +14,7 @@ import sys
 from scoreboard import ROOT, _rules
 import research_games
 
-sys.path.insert(0, str(ROOT / "自动运行"))
+sys.path.insert(0, str(ROOT / "autorun"))
 from benchmark import LIVE_WINDOW_SECONDS, PLANS, USAGE_FIELDS, _overlap_seconds, metrics, select_winner
 from geometry import symmetry_key
 from relay_store import _verify_chain

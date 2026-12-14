@@ -22,13 +22,12 @@ jobs:
       - name: Install ruff
         run: pip install ruff
       - name: Check style
-        run: ruff check --select E,W,F --ignore E501,E402,E701,E702,E731,F401,F841 .
+        run: ruff check .
 
   test:
     name: Build and test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     needs: lint
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -39,19 +38,19 @@ jobs:
         with:
           python-version: '3.11'
       - name: Build source ZIP from the checked-out allowlist
-        run: python -B release.py --source-only --out token-killer-source.zip
+        run: python -B release.py --source-only --out token-exterminator-source.zip
       - name: Test the extracted package
         shell: bash
         run: |
-          python -B -c "from zipfile import ZipFile; ZipFile('token-killer-source.zip').extractall('dist-check')"
+          python -B -c "from zipfile import ZipFile; ZipFile('token-exterminator-source.zip').extractall('dist-check')"
           cd dist-check
           python -B -m pip install -r requirements.txt
           python -B -m unittest discover -s research_games -v
-          python -B -m unittest discover -s 四境驿站 -v
-          python -B -m unittest discover -s 方格子容纳 -v
-          python -B -m unittest discover -s 自动运行 -v
-          python -B -m unittest discover -s 游戏MCP -v
-          python -B -m unittest discover -s 微观生命海 -v
+          python -B -m unittest discover -s relay -v
+          python -B -m unittest discover -s packing -v
+          python -B -m unittest discover -s autorun -v
+          python -B -m unittest discover -s game_mcp -v
+          python -B -m unittest discover -s microsea -v
 
   artifact:
     name: Downloadable source ZIP
@@ -64,12 +63,12 @@ jobs:
         with:
           python-version: '3.11'
       - name: Build source ZIP
-        run: python -B release.py --source-only --out token-killer-source.zip
+        run: python -B release.py --source-only --out token-exterminator-source.zip
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: token-killer-source
-          path: token-killer-source.zip
+          name: token-exterminator-source
+          path: token-exterminator-source.zip
           if-no-files-found: error
 
   release:
@@ -83,9 +82,9 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: token-killer-source
+          name: token-exterminator-source
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: token-killer-source.zip
+          files: token-exterminator-source.zip
           generate_release_notes: true

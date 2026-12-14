@@ -10,7 +10,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent
-sys.path[:0] = [str(ROOT / folder) for folder in ("方格子容纳", "四境驿站")]
+sys.path[:0] = [str(ROOT / folder) for folder in ("packing", "relay")]
 
 from geometry import SCORE_LIMIT, get_square_pack
 from packing_catalog import CASE_COUNTS
@@ -69,7 +69,7 @@ def _best_chain(db, pack, version):
 
 def packing_case_progress(workspace, packs):
     """Read compact best-score summaries from the already-validated packing store."""
-    path = workspace / "方格子容纳" / "packing.sqlite3"
+    path = workspace / "packing" / "packing.sqlite3"
     if not path.is_file():
         return {}
     result = {}
@@ -103,8 +103,8 @@ def _source_entries(path, packs):
 
 
 def collect(workspace):
-    squares = _source_entries(workspace / "方格子容纳" / "packing.sqlite3", SQUARES)
-    relay = _source_entries(workspace / "四境驿站" / "relay.sqlite3", (RELAY,))
+    squares = _source_entries(workspace / "packing" / "packing.sqlite3", SQUARES)
+    relay = _source_entries(workspace / "relay" / "relay.sqlite3", (RELAY,))
     research = _source_entries(workspace / research_games.DATABASE, research_games.PACKS)
     return {"format": FORMAT, "entries": squares + relay + research}
 
@@ -229,7 +229,7 @@ const buttons = document.querySelectorAll("nav button");
 function useLanguage(lang) {
   const english = lang === "en";
   document.documentElement.lang = english ? "en" : "zh-CN";
-  document.title = english ? "token-killer · Project scores" : "解题实验室 · 项目成绩";
+  document.title = english ? "token-exterminator · Project scores" : "解题实验室 · 项目成绩";
   for (const [element, chinese] of labels) element.textContent = english ? element.dataset.en : chinese;
   for (const button of buttons) button.setAttribute("aria-pressed", String(button.lang === lang));
 }

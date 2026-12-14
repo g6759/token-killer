@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "token-exterminator"
+version = "0.2.0"
+description = "Turn idle LLM quota into verifiable math and research game benchmarks (Square Packing, Four Realms Relay, Cap Set, Golomb Ruler, Lorenz Divergence)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0"]
+subscription = ["cryptography==50.0.1", "keyring>=25,<27"]
+all = ["cryptography==50.0.1", "mcp==1.30.0", "keyring>=25,<27"]
+dev = ["ruff"]
+
+[project.urls]
+Homepage = "https://github.com/g6759/token-exterminator"
+Repository = "https://github.com/g6759/token-exterminator"
+Issues = "https://github.com/g6759/token-exterminator/issues"
+
+[tool.setuptools]
+py-modules = ["lab", "scoreboard", "benchmark_proof", "release"]
+packages = ["research_games", "relay", "packing", "autorun", "game_mcp", "microsea"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F"]
+ignore = ["E501", "E402", "E701", "E702", "E731", "F401", "F841"]

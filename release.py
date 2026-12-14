@@ -12,27 +12,28 @@ LAB_UI = ("index.html", "lab.css", "lab.js", "console.js", "research.html", "res
 RESEARCH = ("__init__.py", "discrete.py", "lorenz.py")
 
 SOURCE = {
-    "": ("lab.py", "scoreboard.py", "benchmark_proof.py", "release.py", "README.md", "CLIENTS.md", ".gitignore", "requirements.txt",
+    "": ("lab.py", "scoreboard.py", "benchmark_proof.py", "release.py", "README.md", "CLIENTS.md", ".gitignore",
+         "pyproject.toml", "requirements.txt",
          "mcp.config.example.toml", "启动解题实验室.cmd", "启动方格子容纳.cmd", "启动四境驿站.cmd"),
-    "实验室": LAB_UI,
+    "lab_ui": LAB_UI,
     "research_games": RESEARCH,
-    "四境驿站": ("LICENSE", "ai_turn.py", "auto_jobs.py", "auto_search.py", "autorun.js", "baseline.py",
-               "frontier_49.json", "mission.py", "neighborhood.py", "packs.py", "relay.py", "relay_store.py",
-               "report.py", "solo_server.py", "solo.html", "subscription_worker.py"),
-    "方格子容纳": ("batch.js", "board.html", "game.py", "geometry.py", "lite.html", "lite.js", "lite_game.py",
+    "relay": ("LICENSE", "ai_turn.py", "auto_jobs.py", "auto_search.py", "autorun.js", "baseline.py",
+              "frontier_49.json", "mission.py", "neighborhood.py", "packs.py", "relay.py", "relay_store.py",
+              "report.py", "solo_server.py", "solo.html", "subscription_worker.py"),
+    "packing": ("batch.js", "board.html", "game.py", "geometry.py", "lite.html", "lite.js", "lite_game.py",
                 "lite_submission.py", "packing_batches.py", "packing_catalog.py", "packing_usage.py",
                 "reference_layouts.json", "reference_sync.py"),
-    "自动运行": ("benchmark.py", "continuous_history.py", "evidence.py", "guided_search.py", "relay_frontier.py",
-             "prepared_frontiers.py", "square_frontier.py", "weekly_meter.py", "quota.py", "workspace_io.py", "本地裁判.py"),
-    "游戏MCP": ("autoplay.py", "requirements.txt", "server.py", "setup_mcp.py"),
-    "微观生命海": ("subscription.py",),
+    "autorun": ("benchmark.py", "continuous_history.py", "evidence.py", "guided_search.py", "relay_frontier.py",
+                "prepared_frontiers.py", "square_frontier.py", "weekly_meter.py", "quota.py", "workspace_io.py", "local_judge.py"),
+    "game_mcp": ("autoplay.py", "server.py", "setup_mcp.py"),
+    "microsea": ("subscription.py",),
     "public": ("index.html", "leaderboard.json", "verifier.zip"),
 }
 VERIFIER = {
     "": ("scoreboard.py",),
     "research_games": RESEARCH,
-    "四境驿站": ("frontier_49.json", "packs.py", "relay_store.py"),
-    "方格子容纳": ("geometry.py", "packing_catalog.py", "reference_layouts.json"),
+    "relay": ("frontier_49.json", "packs.py", "relay_store.py"),
+    "packing": ("geometry.py", "packing_catalog.py", "reference_layouts.json"),
     "public": ("leaderboard.json",),
 }
 
@@ -40,32 +41,32 @@ VERIFIER = {
 # git status, or the existing proof bundle: those may contain personal results.
 SOURCE_ONLY = {
     "": ("lab.py", "scoreboard.py", "benchmark_proof.py", "release.py",
-         "README.md", "README.en.md", "CONTRIBUTING.md", "CLIENTS.md", ".gitignore", "requirements.txt",
+         "README.md", "README.en.md", "CONTRIBUTING.md", "CLIENTS.md", ".gitignore", "pyproject.toml", "requirements.txt",
          "mcp.config.example.toml", "start.sh", "启动解题实验室.cmd",
          "启动方格子容纳.cmd", "启动四境驿站.cmd"),
-    "实验室": LAB_UI,
+    "lab_ui": LAB_UI,
     "research_games": (*RESEARCH, "test_discrete.py", "test_lorenz.py"),
-    "四境驿站": ("LICENSE", "ai_turn.py", "auto_jobs.py", "auto_search.py", "autorun.js",
-               "baseline.py", "frontier_49.json", "mission.py", "neighborhood.py", "packs.py",
-               "relay.py", "relay_store.py", "report.py", "solo_server.py", "solo.html",
-               "subscription_worker.py", "test_auto_jobs.py", "test_auto_search.py", "test_baseline.py",
-               "test_cli.py", "test_mission.py", "test_neighborhood.py", "test_packs.py",
-               "test_solo_server.py", "test_store.py", "test_subscription_worker.py"),
-    "方格子容纳": ("batch.js", "board.html", "game.py", "geometry.py", "lite.html", "lite.js",
+    "relay": ("LICENSE", "ai_turn.py", "auto_jobs.py", "auto_search.py", "autorun.js",
+              "baseline.py", "frontier_49.json", "mission.py", "neighborhood.py", "packs.py",
+              "relay.py", "relay_store.py", "report.py", "solo_server.py", "solo.html",
+              "subscription_worker.py", "test_auto_jobs.py", "test_auto_search.py", "test_baseline.py",
+              "test_cli.py", "test_mission.py", "test_neighborhood.py", "test_packs.py",
+              "test_solo_server.py", "test_store.py", "test_subscription_worker.py"),
+    "packing": ("batch.js", "board.html", "game.py", "geometry.py", "lite.html", "lite.js",
                 "lite_game.py", "lite_submission.py", "packing_batches.py", "packing_catalog.py",
                 "packing_usage.py", "reference_layouts.json", "reference_sync.py", "test_game.py",
                 "test_geometry.py", "test_lite_submission.py", "test_live_board.py",
                 "test_packing_batches.py", "test_packing_usage.py", "test_reference_sync.py"),
-    "自动运行": ("benchmark.py", "codex_driver.py", "continuous_history.py", "desktop_driver.py",
-             "evidence.py", "guided_search.py", "prepared_frontiers.py", "relay_frontier.py",
-             "run.py", "square_frontier.py", "weekly_meter.py", "quota.py", "test_quota.py", "workspace_io.py", "本地裁判.py",
-             "test_benchmark.py", "test_benchmark_proof.py", "test_continuous_history.py",
-             "test_driver.py", "test_evidence.py", "test_judge.py", "test_lab.py",
-             "test_prepared_frontiers.py", "test_queue.py", "test_relay_frontier.py",
-             "test_release.py", "test_scoreboard.py", "test_square_frontier.py", "test_weekly_meter.py"),
-    "游戏MCP": ("autoplay.py", "requirements.txt", "server.py", "setup_mcp.py", "test_client_setup.py", "test_protocol.py",
-               "test_packing_lite_web.py", "test_packing_batch_web.py", "test_web_codex.py"),
-    "微观生命海": ("subscription.py", "test_subscription.py"),
+    "autorun": ("benchmark.py", "codex_driver.py", "continuous_history.py", "desktop_driver.py",
+                "evidence.py", "guided_search.py", "prepared_frontiers.py", "relay_frontier.py",
+                "run.py", "square_frontier.py", "weekly_meter.py", "quota.py", "test_quota.py", "workspace_io.py", "local_judge.py",
+                "test_benchmark.py", "test_benchmark_proof.py", "test_continuous_history.py",
+                "test_driver.py", "test_evidence.py", "test_judge.py", "test_lab.py",
+                "test_prepared_frontiers.py", "test_queue.py", "test_relay_frontier.py",
+                "test_release.py", "test_scoreboard.py", "test_square_frontier.py", "test_weekly_meter.py"),
+    "game_mcp": ("autoplay.py", "server.py", "setup_mcp.py", "test_client_setup.py", "test_protocol.py",
+                 "test_packing_lite_web.py", "test_packing_batch_web.py", "test_web_codex.py"),
+    "microsea": ("subscription.py", "test_subscription.py"),
     ".github/ISSUE_TEMPLATE": ("throughput-method.yml",),
     ".github/workflows": ("ci.yml",),
 }
@@ -81,7 +82,7 @@ def build_archive(workspace, destination, source_files=SOURCE, *, evidence_run=N
         verify(content)
     names = [Path(directory, item).as_posix() for directory, files in source_files.items() for item in files]
     files = {name: name for name in names}
-    files["LICENSE"] = "四境驿站/LICENSE"
+    files["LICENSE"] = "relay/LICENSE"
     evidence = {}
     if evidence_run is not None:
         from benchmark_proof import collect_run

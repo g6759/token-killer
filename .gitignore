@@ -21,8 +21,12 @@ temp/
 验收/
 runs/
 dist-check/
+dist/
+build/
+*.egg-info/
+token-exterminator*.zip
 token-killer*.zip
-游戏MCP/运行中/
-方格子容纳/public-reference-*.json
+game_mcp/runtime/
+packing/public-reference-*.json
 /public/
-游戏MCP/client-configs/
+game_mcp/client-configs/

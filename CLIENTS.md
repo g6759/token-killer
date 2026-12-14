@@ -7,7 +7,7 @@ Supported clients / 支持客户端: **Codex CLI/IDE, Claude Code CLI, Google An
 From the project root in PowerShell / 在项目根目录的 PowerShell 中运行：
 
 ```powershell
-python -B .\游戏MCP\setup_mcp.py --out-dir .\游戏MCP\client-configs
+python -B .\game_mcp\setup_mcp.py --out-dir .\game_mcp\client-configs
 ```
 
 The generator writes three standalone snippets only to the chosen output directory; it never reads or changes client config. / 生成器只在指定目录写入三份独立片段，不读取或修改客户端配置。
@@ -20,7 +20,7 @@ Merge the section in `client-configs\codex.config.toml` into `%USERPROFILE%\.cod
 
 将 `codex.config.toml` 中的 `[mcp_servers.research_game]` 区块手动合并到 `%USERPROFILE%\.codex\config.toml`。CLI 与 IDE 共用该配置。`codex mcp add` 也可添加，但会直接写用户级配置，所以生成器不会代为运行。刷新/重启后用 `codex mcp list` 检查。
 
-Locally checked CLI version / 本机已核对版本：`codex-cli 0.171.0-alpha.13.2`。The generated command uses the absolute path to `游戏MCP/server.py`, so the client can start it from any working directory. / 生成的启动命令使用 `游戏MCP/server.py` 的绝对路径，可从任意工作目录启动。
+Locally checked CLI version / 本机已核对版本：`codex-cli 0.171.0-alpha.13.2`。The generated command uses the absolute path to `game_mcp/server.py`, so the client can start it from any working directory. / 生成的启动命令使用 `game_mcp/server.py` 的绝对路径，可从任意工作目录启动。
 
 ## Claude Code CLI | Claude Code 命令行
 
@@ -56,7 +56,7 @@ CLI 输入 `/mcp` 管理/刷新连接。IDE 使用 Agent 侧栏 `…` → **MCP 
 For a Claude message receipt using Anthropic’s native counters, report `input_tokens + cache_creation_input_tokens` as uncached input. Report `output_tokens` unchanged. Exclude cache reads. When your client exposes only account percentages or a conversation total, omit the entire receipt. / Claude 单条消息回执按上述公式合并普通输入和首次写入缓存的输入。只有账户百分比或会话总量时，整份用量回执留空。[Anthropic cache counters](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance)
 
 ```powershell
-python -B -m unittest 游戏MCP.test_client_setup
+python -B -m unittest game_mcp.test_client_setup
 ```
 
 The test starts the generated command from a temporary directory and discovers the tools over stdio. A separate in-memory fixture checks claim and submit without a model call. / 测试从任意临时目录启动生成的命令，通过 stdio 握手并列出工具。另用内存夹具检查接手与提交，全程无需模型。
@@ -64,7 +64,7 @@ The test starts the generated command from a temporary directory and discovers t
 macOS/Linux command example / macOS/Linux 命令示例：
 
 ```sh
-python3 -B 游戏MCP/setup_mcp.py --out-dir ./游戏MCP/client-configs
+python3 -B game_mcp/setup_mcp.py --out-dir ./game_mcp/client-configs
 ```
 
 The generated Codex snippet is for `~/.codex/config.toml`; the Claude Code project file is `<project>/.mcp.json`. / 生成的 Codex 片段合并到 `~/.codex/config.toml`；Claude Code 项目文件为 `<project>/.mcp.json`。

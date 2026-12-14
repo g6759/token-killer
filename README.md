@@ -1,4 +1,6 @@
-# token-killer · 解题实验室
+# token-exterminator · 解题实验室
+
+> **Turn idle LLM quota into verifiable math & research game benchmarks.** 把闲置大模型额度变成可验证的数学与科研解谜实验和有效 Token 吞吐基准。
 
 **哪种玩法能在十分钟内得到最多有效 token？多个完整窗口又能累计多少？** 在自己的电脑上试跑方格子容纳、四境驿站、Cap Set、Golomb 尺或超维递归模拟器，分别提交模型回执和数学裁判成绩。[English quick start](README.en.md) · [玩法挑战与提交指南](CONTRIBUTING.md)
 
@@ -90,7 +92,7 @@ python -B scoreboard.py verify 复验/leaderboard.json
 
 欢迎有仓库访问权限的协作者提交方法、未奏效的负结果，以及经过整理的回执汇总。请勿附上用户私下档案、私人跑分、个人/账户/任务 ID、quota 读数或绝对路径；原始请求、模型回复、私人材料及完整授权信息留在本机。分享前确认材料有公开权限；保留原文和许可边界，只提供获准共享的摘要或可复现样例。
 
-[有仓库访问权限的协作者：提交玩法方法、负结果或实测汇总](https://github.com/g6759/token-killer/issues/new?template=throughput-method.yml)
+[提交玩法方法、负结果或实测汇总](https://github.com/g6759/token-exterminator/issues/new?template=throughput-method.yml)
 
 ## 新研究题
 
@@ -108,10 +110,10 @@ python -B scoreboard.py verify 复验/leaderboard.json
 
 离线玩法和成绩复核只依赖 Python。使用 ChatGPT 订阅授权或 MCP 前，在项目根目录安装可选依赖：
 
-| 平台 | 创建环境 | 安装依赖 |
+| 平台 | 创建环境 | 安装依赖（`requirements.txt` 或 `pyproject.toml`） |
 |---|---|---|
-| Windows | `py -3 -m venv .venv` | `.venv\Scripts\python.exe -m pip install -r requirements.txt` |
-| macOS / Linux | `python3 -m venv .venv` | `.venv/bin/python -m pip install -r requirements.txt` |
+| Windows | `py -3 -m venv .venv` | `.venv\Scripts\python.exe -m pip install -r requirements.txt`（或 `-e ".[all]"`） |
+| macOS / Linux | `python3 -m venv .venv` | `.venv/bin/python -m pip install -r requirements.txt`（或 `-e ".[all]"`） |
 
 启动脚本会优先使用项目的虚拟环境。在 Codex 中打开项目根目录，将 [MCP 示例](mcp.config.example.toml) 合并到项目的 `.codex/config.toml`，按照示例将解释器和服务器路径改为本机绝对路径。重启 MCP 会话后，用 `game_status` 读取游戏状态。
 
@@ -119,6 +121,6 @@ python -B scoreboard.py verify 复验/leaderboard.json
 
 ## 制作干净的发行包
 
-`python -B -X utf8 release.py --source-only --out token-killer-source.zip` 只从发行清单打包源码、网页、测试和公开基线。可以将 ZIP 解压到新目录，从零开始游戏。
+`python -B -X utf8 release.py --source-only --out token-exterminator-source.zip` 只从发行清单打包源码、网页、测试和公开基线。可以将 ZIP 解压到新目录，从零开始游戏。
 
-原创程序沿用 [MIT 许可](四境驿站/LICENSE)。覆盖题和方格基线采用各自数据文件标注的来源与许可。
+原创程序沿用 [MIT 许可](LICENSE)。覆盖题和方格基线采用各自数据文件标注的来源与许可。

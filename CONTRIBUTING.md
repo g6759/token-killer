@@ -29,14 +29,14 @@ Cap Set、Golomb 尺和超维递归模拟器各有独立的数学裁判；这些
 从实验室的「离线演练」熟悉裁判后，可以选「开始三组对照」测试单路方格、方格双路和方格＋接力。要研究自己的方法，也可从命令行运行一个新批次；每次指定新的输出目录。例如，在已授权套餐的环境中运行：
 
 ```sh
-python -B -X utf8 自动运行/benchmark.py --live --scenario mixed --out runs/mixed-trial-01
+python -B -X utf8 autorun/benchmark.py --live --scenario mixed --out runs/mixed-trial-01
 ```
 
-命令中的 `python` 指运行游戏的虚拟环境解释器。可用场景见 `python 自动运行/benchmark.py --help`。正式对照保持模型、推理强度、起始存档和持续时间一致，记录改动的变量。异常结束的试验也值得分享，请写明实际结束时刻和未确认的请求数。
+命令中的 `python` 指运行游戏的虚拟环境解释器。可用场景见 `python autorun/benchmark.py --help`。正式对照保持模型、推理强度、起始存档和持续时间一致，记录改动的变量。异常结束的试验也值得分享，请写明实际结束时刻和未确认的请求数。
 
 ### 方格分支搜索
 
-在网页的并发菜单选择「方格与接力 · 各 40 路、各 10 分钟」，即可比较两款游戏的 1,152 分支搜索。每个方格分支都包含一组变化后的坐标、预估外框和五组紧邻方块；模型选择分支并提出位移，原生裁判检查有效性。若想比较近似输入体量的大题面，可单独测试 CLI 场景 `square-frontier-1728-40`。这一模式将真正可选的布局增加至 1,728 个；实际 TPM 以本次模型回包为准。先备题可使用 `自动运行/prepared_frontiers.py --help` 中的 `--pack square-26`、`--count` 和对应的场景名。
+在网页的并发菜单选择「方格与接力 · 各 40 路、各 10 分钟」，即可比较两款游戏的 1,152 分支搜索。每个方格分支都包含一组变化后的坐标、预估外框和五组紧邻方块；模型选择分支并提出位移，原生裁判检查有效性。若想比较近似输入体量的大题面，可单独测试 CLI 场景 `square-frontier-1728-40`。这一模式将真正可选的布局增加至 1,728 个；实际 TPM 以本次模型回包为准。先备题可使用 `autorun/prepared_frontiers.py --help` 中的 `--pack square-26`、`--count` 和对应的场景名。
 
 ## 如何算成绩
 
@@ -61,8 +61,8 @@ python -B benchmark_proof.py --series <first-window-dir> <second-window-dir>
 
 ## 提交给其他玩家
 
-通过[玩法挑战 / Throughput method 表单](https://github.com/g6759/token-killer/issues/new?template=throughput-method.yml)提交方法、负结果或实测汇总；该仓库为私有，仅邀请已有仓库访问权限的协作者提交。也可以发 PR 加入可复现的实现。最有用的记录往往能回答三个问题：你改了什么，别人如何重跑，吞吐和数学成绩各发生了什么变化。
+通过[玩法挑战 / Throughput method 表单](https://github.com/g6759/token-exterminator/issues/new?template=throughput-method.yml)提交方法、负结果或实测汇总，也可以发 PR 加入可复现的实现。最有用的记录往往能回答三个问题：你改了什么，别人如何重跑，吞吐和数学成绩各发生了什么变化。
 
 只分享获准在该协作范围共享的方法、负结果、脱敏回执汇总和可复现的最小示例。不要附上用户私下档案、私人跑分、个人/账户/任务 ID、quota 读数、绝对路径、原始私密请求/回复或授权材料。保留原文材料和其许可边界；私人原件及完整存档留在本机。
 
-**English.** There are two separate metrics. A **speed run** uses one complete 600-second window: uncached input plus output, divided by 10, gives effective tokens per minute. A **cumulative-total run** may last any duration, but sums only non-overlapping complete 600-second windows, deduplicates by unique reply ID, and states total elapsed time. Report throughput and math outcomes separately. Square packing reports geometry-validated layouts and the enclosing square; Four Realms Relay reports unique valid candidates and covered station pairs. The new Cap Set, Golomb ruler and Hyperdimensional Recursive Simulator each have independent game judges; their scores are not throughput contest results. Existing throughput data came from Square packing and Four Realms, not these new games. Each research pack has a single-lane formal scenario with the same ID, opened at `/research?game=<id>`; variants are `cap-set-5d`, `cap-set-6d`, `cap-set-7d`, `cap-set-8d`, `golomb-ruler-12` and `golomb-ruler-16`. The optional 401-point 8D Cap Set is a checked historical reference, not a claim of priority or optimality, and is labeled separately from player-created work. The private repository accepts issue submissions only from contributors with repository access. Share methods, negative results and redacted receipt summaries only within source permissions; do not attach private archives/runs, IDs, quota readings, absolute paths or raw private material. Use the linked form to submit an idea or result. Pull requests with a reproducible implementation are welcome.
+**English.** There are two separate metrics. A **speed run** uses one complete 600-second window: uncached input plus output, divided by 10, gives effective tokens per minute. A **cumulative-total run** may last any duration, but sums only non-overlapping complete 600-second windows, deduplicates by unique reply ID, and states total elapsed time. Report throughput and math outcomes separately. Square packing reports geometry-validated layouts and the enclosing square; Four Realms Relay reports unique valid candidates and covered station pairs. The new Cap Set, Golomb ruler and Hyperdimensional Recursive Simulator each have independent game judges; their scores are not throughput contest results. Existing throughput data came from Square packing and Four Realms, not these new games. Each research pack has a single-lane formal scenario with the same ID, opened at `/research?game=<id>`; variants are `cap-set-5d`, `cap-set-6d`, `cap-set-7d`, `cap-set-8d`, `golomb-ruler-12` and `golomb-ruler-16`. The optional 401-point 8D Cap Set is a checked historical reference, not a claim of priority or optimality, and is labeled separately from player-created work. Share methods, negative results and redacted receipt summaries only within source permissions; do not attach private archives/runs, IDs, quota readings, absolute paths or raw private material. Use the linked form to submit an idea or result. Pull requests with a reproducible implementation are welcome.

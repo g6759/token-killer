@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal
-cd /d "%~dp0方格子容纳"
+cd /d "%~dp0packing"
 where python >nul 2>nul
 if errorlevel 1 goto launcher
 python -B game.py --open --port 0

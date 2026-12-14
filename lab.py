@@ -10,12 +10,13 @@ import json
 import os
 from pathlib import Path
 import re
+import socketserver
 import sys
 from threading import Event, Lock, Thread
 from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent
-sys.path[:0] = [str(ROOT / folder) for folder in ("四境驿站", "方格子容纳", "自动运行")]
+sys.path[:0] = [str(ROOT / folder) for folder in ("relay", "packing", "autorun")]
 
 from auto_jobs import MCP_CLIENTS, publish_origin
 from benchmark import (LIVE_WINDOW_SECONDS, PLANS, PORTFOLIO_SQUARES, SCENARIOS, WINDOWS,
@@ -26,14 +27,14 @@ from solo_server import RequestError, SoloHandler, SoloServer
 from subscription_worker import confirm_setup, peek_setup_status, start_setup
 from workspace_io import check_disk
 from quota import MAX_AGE_SECONDS, QuotaError, QuotaGate, get_shared_gate, read_allowance
-from 方格子容纳.game import PackingServer
+from packing.game import PackingServer
 import research_games
-from 游戏MCP.setup_mcp import configs as mcp_configs
+from game_mcp.setup_mcp import configs as mcp_configs
 
 
 GAMES = {
-    "packing": (PackingServer, "方格子容纳/packing.sqlite3", "square-26", "/lite"),
-    "relay": (SoloServer, "四境驿站/relay.sqlite3", "relay-49-frontier", "/"),
+    "packing": (PackingServer, "packing/packing.sqlite3", "square-26", "/lite"),
+    "relay": (SoloServer, "relay/relay.sqlite3", "relay-49-frontier", "/"),
 }
 CONCURRENCY_ARCHIVES = {
     "square-relay-frontier-comparison": ("实跑-方格与接力分支", "square_relay_frontier_benchmark"),
@@ -49,7 +50,7 @@ CONCURRENCY_ARCHIVES = {
     "relay-twenty-three-lane-comparison": ("实跑-接力二十三路", "relay_twenty_three_lane_benchmark"),
     "relay-target-comparison": ("实跑-接力目标", "relay_target_benchmark"),
 }
-WEB = ROOT / "实验室"
+WEB = ROOT / "lab_ui"
 MAX_SESSION_WINDOWS = 12
 
 
@@ -66,7 +67,7 @@ def _load_game(origin, path):
 
 
 def _existing_origin(game):
-    registry = Path(os.environ.get("GAME_MCP_REGISTRY", ROOT / "游戏MCP" / "运行中"))
+    registry = Path(os.environ.get("GAME_MCP_REGISTRY", ROOT / "game_mcp" / "runtime"))
     try:
         marker = json.loads((registry / (game + ".json")).read_text(encoding="utf-8"))
         origin = marker["origin"]
@@ -376,6 +377,11 @@ class LabHandler(SoloHandler):
 
 
 class LabServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # Avoid http.server's socket.getfqdn() reverse lookup which can stall ~35 s on macOS 15+.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
     def __init__(self, data, port, origins):
         super().__init__(("127.0.0.1", port), LabHandler)
         authority = f"127.0.0.1:{self.server_port}"
